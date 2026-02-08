@@ -1,12 +1,36 @@
-﻿<Window x:Class="Kira.MainWindow"
+<Window x:Class="Kira.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Kira"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Kira - 知识图谱" Height="768" Width="1024">
     <Grid>
-
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="0" Margin="5">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                <Button x:Name="ImportButton" Content="导入文件" Margin="0,0,5,0" Width="80"/>
+                <Button x:Name="NewFileButton" Content="新建文件" Margin="0,0,5,0" Width="80"/>
+                <Button x:Name="NewFolderButton" Content="新建文件夹" Width="100"/>
+            </StackPanel>
+            <TreeView x:Name="FileTreeView" BorderBrush="#FFCCCCCC" BorderThickness="1">
+                <TreeViewItem Header="根目录">
+                    <TreeViewItem Header="笔记1.md"/>
+                    <TreeViewItem Header="笔记2.md"/>
+                </TreeViewItem>
+            </TreeView>
+        </DockPanel>
+        <DockPanel Grid.Column="1" Margin="5">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                <Button x:Name="SaveButton" Content="保存" Margin="0,0,5,0" Width="60"/>
+                <Button x:Name="DeleteButton" Content="删除" Margin="0,0,5,0" Width="60"/>
+                <Button x:Name="PreviewButton" Content="预览" Width="60"/>
+            </StackPanel>
+            <TextBox x:Name="NoteEditor" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" BorderBrush="#FFCCCCCC" BorderThickness="1" Text="# 欢迎使用 Kira"/>
+        </DockPanel>
     </Grid>
 </Window>
